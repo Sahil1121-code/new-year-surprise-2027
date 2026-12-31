@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#21102f">
+  <title>A little secret for Archana 💗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;overflow:hidden;color:#fff7ff;font-family:"DM Sans",sans-serif;background:radial-gradient(circle at 15% 15%,#754080 0,transparent 34%),radial-gradient(circle at 85% 80%,#713b78 0,transparent 32%),linear-gradient(145deg,#160c25,#32183f 55%,#1b102e)}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.45;background-image:radial-gradient(#fff 1px,transparent 1.4px);background-size:38px 38px}
+    .petal{position:fixed;top:-30px;pointer-events:none;animation:fall linear infinite;opacity:.7}
+    @keyframes fall{to{transform:translate3d(50px,110vh,0) rotate(360deg);opacity:0}}
+    .card{position:relative;width:min(100%,650px);padding:clamp(30px,7vw,64px) 25px;text-align:center;border:1px solid #ffffff35;border-radius:30px;background:linear-gradient(145deg,#ffffff1c,#ffffff09);box-shadow:0 30px 100px #09041170;backdrop-filter:blur(18px);animation:arrive .9s cubic-bezier(.2,.8,.2,1) both}
+    @keyframes arrive{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+    .sparkle{font-size:2rem;letter-spacing:.5em;color:#ffd5ec;text-shadow:0 0 22px #ff8fc8}
+    .tiny{margin:17px 0 8px;text-transform:uppercase;letter-spacing:.22em;font-size:.7rem;color:#f5bfe0;font-weight:700}
+    h1{margin:0;font:500 clamp(2.5rem,8vw,4.8rem)/1.2 "Great Vibes",cursive;color:#ffd0e8;text-shadow:0 0 24px #ff86c477}
+    .rule{width:75px;height:1px;margin:22px auto;background:linear-gradient(90deg,transparent,#f6b6db,transparent)}
+    .message{margin:0;color:#f6e8f4;font:italic clamp(1.05rem,3vw,1.3rem)/1.8 "Playfair Display",serif}
+    .heart{display:block;margin-top:23px;font-size:2rem;animation:pulse 1.5s ease-in-out infinite}
+    @keyframes pulse{50%{transform:scale(1.18);filter:drop-shadow(0 0 12px #ff8fc8)}}
+    .back{display:inline-block;margin-top:30px;color:#f8d9ec;text-decoration:none;font-size:.85rem;border-bottom:1px solid #f8d9ec88;padding-bottom:4px}
+    .back:hover{color:white}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="sparkle">✧ ✦ ✧</div>
+    <div class="tiny">a little secret, just for you</div>
+    <h1>I Love You Archana</h1>
+    <div class="rule"></div>
+    <p class="message">A little message, wrapped in a whole lot of affection. ❤️</p>
+    <span class="heart" aria-hidden="true">💗</span>
+    <a class="back" href="index.html">← Back to your little world</a>
+  </main>
+  <script>
+    const symbols = ["♡","✧","🌸","♥"];
+    for(let i=0;i<22;i++){
+      const p=document.createElement("span");
+      p.className="petal";
+      p.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+      p.style.left=Math.random()*100+"vw";
+      p.style.fontSize=(12+Math.random()*17)+"px";
+      p.style.animationDuration=(8+Math.random()*9)+"s";
+      p.style.animationDelay=(-Math.random()*12)+"s";
+      document.body.appendChild(p);
+    }
+  </script>
+</body>
+</html>

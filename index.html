@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1b1030" />
+  <title>For Archu ✨ | A Little New Year Magic</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+
+    :root {
+      --ink: #fff7ff;
+      --muted: #dfcde9;
+      --pink: #ff8fc8;
+      --rose: #ffb5d8;
+      --lavender: #c7a4ff;
+      --deep: #160d2a;
+      --glass: rgba(255,255,255,.085);
+      --line: rgba(255,255,255,.17);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; overflow-x: hidden; color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      background:
+        radial-gradient(ellipse at 14% 12%, rgba(179,104,213,.25), transparent 35%),
+        radial-gradient(ellipse at 85% 30%, rgba(255,113,178,.18), transparent 34%),
+        radial-gradient(ellipse at 50% 100%, rgba(111,75,183,.26), transparent 42%),
+        linear-gradient(145deg, #110a20, #211037 50%, #180d2c);
+    }
+    body::before {
+      content:""; position:fixed; inset:0; pointer-events:none; opacity:.42;
+      background-image: radial-gradient(#fff 0.7px, transparent .8px);
+      background-size: 43px 43px; mask-image: linear-gradient(to bottom, black, transparent 90%);
+    }
+    button { font: inherit; }
+    .stars, .hearts, .fireworks { position:fixed; inset:0; pointer-events:none; overflow:hidden; }
+    .stars { z-index:0; }
+    .star { position:absolute; width:3px; height:3px; border-radius:50%; background:#fff; opacity:.2; animation: twinkle 3s infinite ease-in-out; }
+    @keyframes twinkle { 50% { opacity:1; transform:scale(1.8); } }
+    .hearts { z-index:1; }
+    .heart { position:absolute; bottom:-40px; color:#ff9acb; opacity:0; animation: floatUp linear forwards; filter: drop-shadow(0 0 8px #ff78bc); }
+    @keyframes floatUp { 10% {opacity:.85} 100% {transform:translateY(-110vh) rotate(25deg); opacity:0} }
+    .fireworks { z-index:8; }
+    .burst { position:absolute; width:5px; height:5px; border-radius:50%; background:var(--c); box-shadow:0 0 9px 2px var(--c); animation: burst 900ms ease-out forwards; }
+    @keyframes burst { from { transform:translate(0,0) scale(1); opacity:1 } to { transform:translate(var(--x),var(--y)) scale(.15); opacity:0 } }
+
+    .page { position:relative; z-index:2; width:min(100% - 36px, 980px); margin:auto; }
+    nav { display:flex; justify-content:space-between; align-items:center; padding:24px 0; color:#f5dff1; font-size:.85rem; letter-spacing:.08em; text-transform:uppercase; }
+    .brand { display:flex; align-items:center; gap:9px; font-weight:700; letter-spacing:.12em; }
+    .brand span { color:var(--pink); font-size:1.3rem; }
+    .nav-note { opacity:.7; }
+    .hero { min-height: min(790px, calc(100svh - 75px)); display:grid; place-items:center; text-align:center; padding:50px 0 100px; }
+    .hero-inner { max-width:760px; }
+    .eyebrow { display:inline-flex; gap:9px; align-items:center; border:1px solid var(--line); background:rgba(255,255,255,.055); padding:9px 16px; border-radius:99px; color:#f4c9e6; font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; backdrop-filter:blur(12px); }
+    h1 { font:600 clamp(3.5rem, 10vw, 7.6rem)/.98 "Playfair Display", serif; letter-spacing:-.055em; margin:30px 0 22px; }
+    h1 .name { display:block; font-style:italic; background:linear-gradient(100deg,#ffb3d8,#e5baff 55%,#fff0fa); color:transparent; background-clip:text; -webkit-background-clip:text; filter:drop-shadow(0 5px 28px rgba(255,134,202,.18)); }
+    .hero p { max-width:550px; margin:0 auto; color:var(--muted); font-size:clamp(1rem,2.5vw,1.16rem); line-height:1.8; }
+    .actions { display:flex; flex-wrap:wrap; justify-content:center; gap:13px; margin-top:34px; }
+    .btn { cursor:pointer; border:0; border-radius:99px; padding:14px 23px; font-weight:700; transition:transform .2s, box-shadow .2s, background .2s; }
+    .btn:hover { transform:translateY(-3px); }
+    .primary { color:#35132f; background:linear-gradient(110deg,#ffb2d7,#d8b5ff); box-shadow:0 10px 35px rgba(255,129,196,.25); }
+    .secondary { color:#fff; border:1px solid var(--line); background:rgba(255,255,255,.07); backdrop-filter:blur(12px); }
+    .scroll-hint { margin-top:55px; color:#cbb5d7; font-size:.76rem; letter-spacing:.18em; text-transform:uppercase; opacity:.7; }
+    .scroll-hint span { display:block; margin-top:9px; font-size:1.2rem; animation:bob 1.6s infinite; }
+    @keyframes bob { 50% { transform:translateY(6px) } }
+
+    section { padding:65px 0; }
+    .section-head { text-align:center; margin-bottom:28px; }
+    .kicker { color:#ffabd3; text-transform:uppercase; letter-spacing:.18em; font-size:.72rem; font-weight:700; }
+    h2 { font:500 clamp(2.1rem,5vw,3.4rem)/1.15 "Playfair Display",serif; margin:12px 0; }
+    .sub { color:var(--muted); line-height:1.7; }
+    .letter-wrap { max-width:690px; margin:0 auto; perspective:1000px; }
+    .envelope { position:relative; min-height:315px; border:1px solid var(--line); border-radius:22px; background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.045)); box-shadow:0 25px 80px rgba(0,0,0,.25); overflow:hidden; display:grid; place-items:center; padding:30px; backdrop-filter:blur(16px); }
+    .envelope::before { content:""; position:absolute; width:220px; height:220px; border-radius:50%; background:rgba(255,137,198,.12); filter:blur(45px); top:-100px; right:-60px; }
+    .letter-icon { font-size:3.3rem; filter:drop-shadow(0 0 18px rgba(255,150,207,.4)); }
+    .envelope h3 { font:500 1.7rem "Playfair Display",serif; margin:12px 0 8px; }
+    .envelope p { color:var(--muted); text-align:center; margin:0 0 20px; line-height:1.6; }
+    .letter-content { display:none; position:relative; z-index:1; max-width:550px; text-align:center; animation:appear .7s ease both; }
+    .envelope.open .letter-prompt { display:none; }
+    .envelope.open .letter-content { display:block; }
+    @keyframes appear { from {opacity:0; transform:translateY(12px)} to {opacity:1; transform:none} }
+    .letter-content .salutation { color:#ffb4d9; font:italic 1.6rem "Playfair Display",serif; }
+    .letter-content p { text-align:left; color:#f4e8f4; line-height:1.9; margin:16px 0; }
+    .signature { text-align:right; color:#ffb4d9; font:italic 1.35rem "Playfair Display",serif; }
+    .little-note { text-align:center!important; font-size:.8rem; opacity:.7; }
+
+    .wish-card { max-width:690px; margin:auto; padding:28px; text-align:center; border-radius:22px; border:1px solid var(--line); background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.035)); }
+    .wish-card .big { font-size:2.2rem; }
+    .wish-card p { color:var(--muted); line-height:1.8; margin:12px auto 0; max-width:520px; }
+    footer { text-align:center; padding:55px 0 35px; color:#cbb6d8; font-size:.82rem; }
+    footer .tiny-heart { color:#ff9dca; }
+    .music-note { margin-top:12px; font-size:.72rem; opacity:.65; }
+    .toast { position:fixed; z-index:20; left:50%; bottom:22px; transform:translate(-50%,20px); background:#fff0fa; color:#451d43; padding:12px 18px; border-radius:99px; font-size:.86rem; font-weight:700; opacity:0; transition:.3s; pointer-events:none; box-shadow:0 8px 30px #0004; white-space:nowrap; }
+    .toast.show { opacity:1; transform:translate(-50%,0); }
+    @media (max-width:600px) {
+      nav { padding:18px 0; } .nav-note { font-size:.65rem; }
+      .hero { min-height:calc(100svh - 60px); padding:35px 0 65px; }
+      .envelope { padding:23px 18px; min-height:340px; }
+      section { padding:48px 0; }
+    }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; transition:none!important; } }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+  <div class="fireworks" id="fireworks" aria-hidden="true"></div>
+
+  <main class="page">
+    <nav>
+      <div class="brand"><span>✦</span> A LITTLE MAGIC</div>
+      <div class="nav-note">A tiny surprise for 2027</div>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="eyebrow">✧ made with a little extra love ✧</div>
+        <h1>Happy New Year 2027 to my dear Princess <span class="name">Archana</span></h1>
+        <p>Some moments deserve a little sparkle. So here's a tiny universe of wishes, smiles, and magic — made just to welcome a beautiful new year with you in mind. 💗</p>
+        <div class="actions">
+          <button class="btn primary" id="openLetterTop">A little message for you 💌</button>
+          <button class="btn secondary" id="celebrateTop">Make a little magic ✨</button>
+        </div>
+        <div class="scroll-hint">there's more magic below <span>⌄</span></div>
+      </div>
+    </header>
+
+    <section id="letter">
+      <div class="section-head">
+        <div class="kicker">sealed with a wish</div>
+        <h2>A letter, just for you</h2>
+      </div>
+      <div class="letter-wrap">
+        <div class="envelope" id="envelope">
+          <div class="letter-prompt">
+            <div class="letter-icon">💌</div>
+            <h3>You've got a little letter</h3>
+            <p>It's not a big gift, but it comes with a whole lot of warm wishes.</p>
+            <button class="btn primary" id="openLetter">Open your letter</button>
+          </div>
+          <article class="letter-content">
+            <div class="salutation">To my Cutiee Archana,</div>
+            <p>WISHING YOU HAPPY NEW YEAR 2027 TO THE MOST BEAUTIFUL, LOVING GIRL AND MOST IMPORTANT PERSON IN MY LIFE, I WISH YOU GET EVERYTHING IN YOUR LIFE YOU WISH FOR... MAY BHOLENATH JI BLESS YOU WITH ALOT OF HAPPINESS, JOY, INTELLIGENCY, WELLNESS, AND BEAUTIFUL LIFE.</p>
+            <p>I AM THE LUCKIEST MAN ON EARTH TO HAVE YOU. YOU WERE THE BEST PART OF 2026 IN MY LIFE 😊❤️ BECOZ YOU TURNED MY ORDINARY YEAR INTO SOMETHING SPECIAL. THIS YEAR I JUST WISH YOU ENDLESS SMILES, WARM HUGS 🫂, AND ALOTS OF LOVE AND CARE FOR YOU ❤️.</p>
+            <p>THANKYOU FOR BEING MY COMFORT, MY HAPPINESS AND MY FAVOURITE PERSON. I WISH OUR LOVE CONTINUES TO SHINE LIKE MOON, STARS AND THE SUN 🔆🌙✨❤️.</p>
+            <div class="signature">Happy 2027! 💗</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div class="kicker">a wish for the year ahead</div>
+        <h2>May your 2027 glow</h2>
+      </div>
+      <div class="wish-card">
+        <div class="big">🌷 ✨ 🦋</div>
+        <p>AGAIN I JUST WANNA SAY THE SAME SHAAYRI FOR YOU 😆❤️</p>
+        <p>"Apni nigaahon se na dekh khudko, heera bhi tujhe patthar lagega. kehte honge log ki chand ka tukda hai tu, meri nazar se dekh- chaand bhi tera tukda lagega ❤️"</p>
+        <div class="actions"><button class="btn primary" id="celebrate">Send some sparkle ✨</button></div>
+      </div>
+    </section>
+
+    <section class="secret-section" style="padding-top:20px;padding-bottom:35px">
+      <div class="section-head">
+        <div class="kicker">psst... one last thing</div>
+        <h2>A tiny secret is waiting</h2>
+        <p class="sub">Only open if you're feeling a little curious. 🤭</p>
+      </div>
+      <div class="wish-card">
+        <div class="big">🎁 💌</div>
+        <p>There's one more little surprise tucked away just for you.</p>
+        <div class="actions">
+          <a class="btn secondary" href="surprise.html" target="_blank" rel="noopener">⚠️ Open it at your risk</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div style="font:italic 1.5rem 'Playfair Display',serif;color:#f7c4e2">A new year, a fresh little chapter.</div>
+      <div class="music-note">Tip: turn on your favourite soft music while you explore.</div>
+    </footer>
+  </main>
+  <div class="toast" id="toast">A little sparkle, just for you ✨</div>
+
+  <script>
+    const stars = document.getElementById('stars');
+    const hearts = document.getElementById('hearts');
+    const fireworks = document.getElementById('fireworks');
+    const envelope = document.getElementById('envelope');
+    const toast = document.getElementById('toast');
+
+    // Tiny twinkling stars
+    for (let i = 0; i < 85; i++) {
+      const star = document.createElement('i');
+      star.className = 'star';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.animationDelay = (Math.random() * 4) + 's';
+      star.style.animationDuration = (2 + Math.random() * 3) + 's';
+      stars.appendChild(star);
+    }
+
+    // Gently floating hearts
+    const heartSymbols = ['♥', '♡', '💗', '✧'];
+    function floatHeart() {
+      const heart = document.createElement('span');
+      heart.className = 'heart';
+      heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+      heart.style.left = Math.random() * 100 + '%';
+      heart.style.fontSize = (12 + Math.random() * 19) + 'px';
+      const duration = 7 + Math.random() * 7;
+      heart.style.animationDuration = duration + 's';
+      hearts.appendChild(heart);
+      setTimeout(() => heart.remove(), duration * 1000);
+    }
+    setInterval(floatHeart, 850);
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function openLetter() {
+      envelope.classList.add('open');
+      document.getElementById('letter').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast('A little wish, delivered with love 💌');
+    }
+    document.getElementById('openLetter').addEventListener('click', openLetter);
+    document.getElementById('openLetterTop').addEventListener('click', openLetter);
+
+    function launchFireworks() {
+      const colors = ['#ff9dce', '#d9a9ff', '#fff0a8', '#a8e7ff', '#ffb0a2'];
+      const width = window.innerWidth, height = window.innerHeight;
+      for (let b = 0; b < 5; b++) {
+        const cx = 70 + Math.random() * (width - 140);
+        const cy = 90 + Math.random() * Math.max(160, height * .55);
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        for (let i = 0; i < 34; i++) {
+          const angle = (Math.PI * 2 * i) / 34;
+          const distance = 45 + Math.random() * 90;
+          const dot = document.createElement('i');
+          dot.className = 'burst';
+          dot.style.left = cx + 'px'; dot.style.top = cy + 'px';
+          dot.style.setProperty('--x', Math.cos(angle) * distance + 'px');
+          dot.style.setProperty('--y', Math.sin(angle) * distance + 'px');
+          dot.style.setProperty('--c', color);
+          fireworks.appendChild(dot);
+          setTimeout(() => dot.remove(), 1000);
+        }
+      }
+      for (let i = 0; i < 12; i++) setTimeout(floatHeart, i * 80);
+      showToast('Yay! A little celebration for you 🎆');
+    }
+    document.getElementById('celebrate').addEventListener('click', launchFireworks);
+    document.getElementById('celebrateTop').addEventListener('click', launchFireworks);
+
+    // A small welcome burst after the page has settled.
+    setTimeout(() => { if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) launchFireworks(); }, 900);
+  </script>
+</body>
+</html>
